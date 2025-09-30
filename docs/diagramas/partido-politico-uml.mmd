@@ -1,0 +1,167 @@
+classDiagram
+    class PartidoPolitico {
+        -PartidoId id
+        -Nombre nombre
+        -Eslogan eslogan
+        -Pais pais
+        -Persona presidente
+        -Persona secretario
+        -Persona tesorero
+        -Estadisticas estadisticas
+        +asignarPresidente()
+        +asignarSecretario()
+        +asignarTesorero()
+        +actualizarEstadisticas()
+        +tieneEstructuraCompleta()
+        +tieneCargosAsignados()
+    }
+    
+    class Persona {
+        -PersonaId id
+        -Nombre nombre
+        -Cargo cargo
+        +cambiarCargo()
+        +cambiarNombre()
+    }
+    
+    class PartidoId {
+        -String valor
+        +generar()
+        +getValor()
+    }
+    
+    class PersonaId {
+        -String valor
+        +generar()
+        +getValor()
+    }
+    
+    class Nombre {
+        -String valor
+        +getValor()
+    }
+    
+    class Eslogan {
+        -String valor
+        +getValor()
+    }
+    
+    class Pais {
+        -String valor
+        +getValor()
+    }
+    
+    class Cargo {
+        -String valor
+        +esPresidente()
+        +esSecretario()
+        +esTesorero()
+    }
+    
+    class Estadisticas {
+        -int numPresidentes
+        -int numGobernadores
+        -int numAlcaldes
+        -int numConcejales
+        -int numCongresistas
+        +getTotalCargos()
+        +tieneCargos()
+    }
+    
+    class CalculadoraEstadisticas {
+        +calcularTotalCargos()
+        +calcularPorcentajeExito()
+        +esPartidoExitoso()
+        +tieneEstructuraCompleta()
+    }
+    
+    class ValidadorPartido {
+        +validarEstructuraLiderazgo()
+        +validarAsignacionCargo()
+        +validarEstadisticas()
+        +esPartidoCompleto()
+    }
+    
+    class PartidoCreado {
+        -PartidoId partidoId
+        -Nombre nombre
+        -Eslogan eslogan
+        -Pais pais
+        -LocalDateTime fechaCreacion
+        +esReciente()
+        +obtenerResumen()
+    }
+    
+    class CargoAsignado {
+        -PartidoId partidoId
+        -PersonaId personaId
+        -String cargo
+        -LocalDateTime fechaAsignacion
+    }
+    
+    class EstadisticaActualizada {
+        -PartidoId partidoId
+        -Estadisticas estadisticas
+        -LocalDateTime fechaActualizacion
+    }
+    
+    class PartidoInvalidoException {
+        -String codigoError
+        -LocalDateTime timestamp
+        +obtenerDetalle()
+    }
+    
+    class CargoDuplicadoException {
+        -String mensaje
+    }
+    
+    class EstadisticaInvalidaException {
+        -String mensaje
+    }
+    
+    class PartidoPoliticoFactory {
+        +crearPartido()
+        +crearPartidoConId()
+        +crearPartidoCompleto()
+    }
+    
+    class PersonaFactory {
+        +crearPersona()
+        +crearPersonaConId()
+        +crearPresidente()
+        +crearSecretario()
+        +crearTesorero()
+    }
+    
+    %% Relaciones de Composición
+    PartidoPolitico --> Persona : contiene
+    PartidoPolitico --> Nombre : usa
+    PartidoPolitico --> Eslogan : usa
+    PartidoPolitico --> Pais : usa
+    PartidoPolitico --> Estadisticas : usa
+    Persona --> Nombre : usa
+    Persona --> Cargo : usa
+    PartidoPolitico --> PartidoId : tiene
+    Persona --> PersonaId : tiene
+    
+    %% Relaciones de Uso
+    PartidoPolitico --> CalculadoraEstadisticas : usa
+    PartidoPolitico --> ValidadorPartido : usa
+    
+    %% Relaciones de Eventos
+    PartidoPolitico --> PartidoCreado : dispara
+    PartidoPolitico --> CargoAsignado : dispara
+    PartidoPolitico --> EstadisticaActualizada : dispara
+    
+    %% Relaciones de Excepciones
+    PartidoPolitico --> PartidoInvalidoException : lanza
+    PartidoPolitico --> CargoDuplicadoException : lanza
+    PartidoPolitico --> EstadisticaInvalidaException : lanza
+    
+    %% Relaciones de Factory
+    PartidoPoliticoFactory --> PartidoPolitico : crea
+    PersonaFactory --> Persona : crea
+
+
+
+
